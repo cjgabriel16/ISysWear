@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - iSysWear{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/uniforms.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Welcome to iSysWear</h1>
+            <p>Your Uniform, Just a Tap Away</p>
+            <a href="{% url 'uniforms' %}" class="btn-primary">Start Shopping</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Featured Uniforms -->
+    {% if featured_uniforms %}
+    <section class="featured-section">
+        <h2>Featured Uniforms</h2>
+        <div class="products-grid">
+            {% for uniform in featured_uniforms %}
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if uniform.image %}
+                            <img src="{{ uniform.image.url }}" alt="{{ uniform.name }}">
+                        {% else %}
+                            {% if uniform.id == 1 %}
+                                <img src="{% static 'images/mdfem.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 2 %}
+                                <img src="{% static 'images/mdmale.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 3 %}
+                                <img src="{% static 'images/tdfem.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 4 %}
+                                <img src="{% static 'images/tdmale.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 5 %}
+                                <img src="{% static 'images/slacksF.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 6 %}
+                                <img src="{% static 'images/slacksM.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 7 %}
+                                <img src="{% static 'images/wed.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 8 %}
+                                <img src="{% static 'images/thu.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% elif uniform.id == 9 %}
+                                <img src="{% static 'images/newlace.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                            {% else %}
+                                {% if uniform.gender == 'Female' %}
+                                    <img src="{% static 'images/wed.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                                {% else %}
+                                    <img src="{% static 'images/thu.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+                        {% if uniform.stock == 0 %}
+                            <div class="out-of-stock">Out of Stock</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-details">
+                        <h3>{{ uniform.name }}</h3>
+                        <p class="product-size">Size may vary</p>
+                        <p class="product-gender">{{ uniform.get_gender_display|default:uniform.gender }}</p>
+                        <p class="product-price">₱{{ uniform.price|floatformat:2 }}</p>
+                        {% if uniform.stock > 0 %}
+                            <a href="{% url 'uniform_detail' pk=uniform.id %}" class="btn-secondary">View & Order</a>
+                        {% else %}
+                            <button class="btn-secondary" disabled>Out of Stock</button>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="features-section">
+        <h2>Why Choose iSysWear?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Fast Shipping</h3>
+                <p>Quick and reliable delivery to your doorstep</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Secure Payment</h3>
+                <p>Your payment information is always safe</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-undo"></i>
+                <h3>Easy Returns</h3>
+                <p>Hassle-free return policy within 30 days</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>Support</h3>
+                <p>24/7 customer support for your queries</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Order?</h2>
+        <p>Browse our complete collection of uniforms</p>
+        <a href="{% url 'uniforms' %}" class="btn-primary">Shop All Uniforms</a>
+    </section>
+</div>
+{% endblock %}

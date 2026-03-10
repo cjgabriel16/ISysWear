@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}iSysWear - Register & Login{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/loginAndregister.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-page-container">
+    <div class="auth-wrapper">
+        <!-- Logo Section (Left) -->
+        <div class="logo-section">
+            <div class="logo-container">
+                {# swap in your official logo here; place the file in static/images #}
+                <img src="{% static 'images/logo.jpg' %}" alt="iSysWear Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1><span class="is-brand">i</span><span class="is-brand-dark">Sys</span><span class="is-brand">Wear</span></h1>
+                    <p>Your Uniform, Just a Tap Away.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section (Right) -->
+        <div class="form-wrapper">
+        <div class="auth-header">
+            <h2>Welcome</h2>
+            <p>Create account or sign in to continue</p>
+        </div>
+
+        <!-- Form Tabs -->
+        <div class="form-tabs">
+            <button class="tab-btn active" data-tab="register">Register</button>
+            <button class="tab-btn" data-tab="login">Sign In</button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register" class="form-section active">
+            <h3 style="color: #1a1a1a; margin-bottom: 20px; font-size: 20px;">Create Account</h3>
+
+            {% if register_form.non_field_errors %}
+                <div class="error-message">{{ register_form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}" novalidate>
+                {% csrf_token %}
+
+                <div class="form-group">
+                    {{ register_form.username.label_tag }}
+                    {{ register_form.username }}
+                    {% if register_form.username.errors %}
+                        <div class="error-message">{{ register_form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.email.label_tag }}
+                    {{ register_form.email }}
+                    {% if register_form.email.errors %}
+                        <div class="error-message">{{ register_form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.full_name.label_tag }}
+                    {{ register_form.full_name }}
+                    {% if register_form.full_name.errors %}
+                        <div class="error-message">{{ register_form.full_name.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.password1.label_tag }}
+                    {{ register_form.password1 }}
+                    {% if register_form.password1.errors %}
+                        <div class="error-message">{{ register_form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ register_form.password2.label_tag }}
+                    {{ register_form.password2 }}
+                    {% if register_form.password2.errors %}
+                        <div class="error-message">{{ register_form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login" class="form-section">
+            <h3 style="color: #1a1a1a; margin-bottom: 20px; font-size: 20px;">Sign In</h3>
+            
+            {% if login_messages %}
+                {% for message in login_messages %}
+                    <div class="{% if message.tags %}{{ message.tags }}{% endif %}-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="login_username">Username</label>
+                    <input type="text" id="login_username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login_password">Password</label>
+                    <input type="password" id="login_password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="{% url 'password_reset' %}">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+<footer class="auth-footer">
+    © 2026 iSysWear. All rights reserved. | Your Uniform, Just a Tap Away.
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Tab switching functionality
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const tabName = e.target.getAttribute('data-tab');
+            
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            e.target.classList.add('active');
+        });
+    });
+
+    // Auto-hide messages after 5 seconds
+    const messages = document.querySelectorAll('.error-message, .success-message');
+    messages.forEach(msg => {
+        setTimeout(() => {
+            msg.style.opacity = '0';
+            msg.style.transition = 'opacity 0.3s ease';
+            setTimeout(() => msg.remove(), 300);
+        }, 5000);
+    });
+</script>
+{% endblock %}
