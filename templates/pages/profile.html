@@ -46,9 +46,33 @@
 
                 <form method="post" id="profile-form" style="display: none; margin-top: 20px;">
                     {% csrf_token %}
-                    {{ profile_form.as_p }}
+                    <div class="form-group">
+                        <label for="id_username">Username</label>
+                        <input type="text" id="id_username" class="form-control" value="{{ user.username }}" disabled>
+                        <small style="color: var(--text-light);">Username cannot be changed</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_full_name">Full Name</label>
+                        <input type="text" name="full_name" id="id_full_name" class="form-control" value="{{ profile_form.full_name.value|default:'' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_email">Email Address</label>
+                        <input type="email" name="email" id="id_email" class="form-control" value="{{ profile_form.email.value|default:'' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_phone_number">Phone Number</label>
+                        <input type="text" name="phone_number" id="id_phone_number" class="form-control" value="{{ profile_form.phone_number.value|default:'' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_address">Address</label>
+                        <textarea name="address" id="id_address" class="form-control" rows="3">{{ profile_form.address.value|default:'' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Member Since</label>
+                        <input type="text" class="form-control" value="{{ user.date_joined|date:'M d, Y' }}" disabled>
+                    </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn-primary">Save</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
                         <button type="button" id="cancel-edit" class="btn-secondary">Cancel</button>
                     </div>
                 </form>

@@ -81,6 +81,13 @@ def profile(request):
             profile.phone_number = data.get('phone_number')
             profile.address = data.get('address')
             profile.save()
+            
+            # Update email if changed
+            new_email = data.get('email')
+            if new_email != request.user.email:
+                request.user.email = new_email
+                request.user.save()
+            
             messages.success(request, 'Profile updated.')
             return redirect('profile')
         else:
@@ -93,6 +100,7 @@ def profile(request):
                 'phone_number': profile.phone_number,
                 'address': profile.address,
             }
+        initial['email'] = request.user.email
         form = ProfileForm(initial=initial)
 
     return render(request, 'pages/profile.html', {'profile_form': form})

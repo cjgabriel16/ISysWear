@@ -7,7 +7,7 @@
     font-size: 32px;
     color: var(--text-dark);
     margin-bottom: 40px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Orders List */
@@ -43,13 +43,13 @@
 .order-info-main h3 {
     margin-bottom: 5px;
     color: var(--text-dark);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .order-date {
     font-size: 13px;
     color: var(--text-light);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .order-status {
@@ -70,7 +70,7 @@
     margin-bottom: 10px;
     color: var(--text-light);
     text-transform: uppercase;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .items-list-preview {
@@ -82,13 +82,13 @@
     padding: 5px 0;
     font-size: 14px;
     color: var(--text-dark);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .item-qty {
     color: var(--text-light);
     font-size: 12px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Order Card Footer */
@@ -109,14 +109,14 @@
     font-size: 12px;
     color: var(--text-light);
     text-transform: uppercase;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .order-amount .amount {
     font-size: 20px;
     font-weight: 700;
     color: var(--brand-green-dark);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .order-actions {
@@ -127,7 +127,7 @@
 .order-actions a {
     padding: 8px 15px;
     font-size: 13px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .order-actions .btn-link {
@@ -222,7 +222,7 @@
 .order-detail-header h1 {
     font-size: 28px;
     color: var(--text-dark);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     position: relative;
 }
 
@@ -265,7 +265,7 @@
     color: var(--text-dark);
     border-bottom: 2px solid var(--light-bg);
     padding-bottom: 15px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     position: relative;
 }
 
@@ -293,13 +293,13 @@
     text-transform: uppercase;
     margin-bottom: 5px;
     display: block;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .info-item p {
     color: var(--text-dark);
     font-weight: 500;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Delivery Info */
@@ -339,7 +339,7 @@
     text-align: left;
     font-weight: 600;
     font-size: 13px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -357,7 +357,7 @@
 .items-table td {
     padding: 15px 12px;
     vertical-align: middle;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     color: var(--text-dark);
 }
 
@@ -398,7 +398,7 @@
 
 .summary-row span:first-child {
     color: var(--text-light);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .summary-row.total {
@@ -436,13 +436,13 @@
 .timeline-content h4 {
     font-size: 14px;
     margin-bottom: 4px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 .timeline-content p {
     font-size: 12px;
     color: var(--text-light);
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Order Actions */
@@ -454,7 +454,7 @@
 
 .order-actions a {
     padding: 12px 25px;
-    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (max-width: 768px) {

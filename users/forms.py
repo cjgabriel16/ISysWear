@@ -13,9 +13,10 @@ class RegistrationForm(UserCreationForm):
 
 
 class ProfileForm(forms.Form):
-    full_name = forms.CharField(max_length=150, required=False)
-    phone_number = forms.CharField(max_length=20, required=False)
-    address = forms.CharField(widget=forms.Textarea, required=False)
+    full_name = forms.CharField(max_length=150, required=False, label='Full Name')
+    email = forms.EmailField(required=True, label='Email Address')
+    phone_number = forms.CharField(max_length=20, required=False, label='Phone Number')
+    address = forms.CharField(widget=forms.Textarea(attrs={'rows': 3}), required=False, label='Address')
 
 
 class ChangePasswordForm(PasswordChangeForm):
