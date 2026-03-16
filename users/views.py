@@ -168,6 +168,33 @@ def password_reset_confirm(request, uidb64, token):
     
     return render(request, 'pages/passwordResetConfirm.html', {'form': form, 'uid': uidb64, 'token': token})
 
+from django.contrib.auth.decorators import login_required
+
+@login_required
+def delete_confirm(request):
+    if request.method == 'POST':
+        confirm_text = request.POST.get('confirm_text', '').strip().upper()
+        if confirm_text == 'DELETE MY ACCOUNT':
+            user = request.user
+            logout(request)
+            user.delete()
+            messages.success(request, "Your account has been deleted successfully.")
+            return redirect('home')
+        else:
+            messages.error(request, "Confirmation text did not match. Account not deleted.")
+            return redirect('profile')
+    
+    return render(request, 'pages/delete_confirm.html', {'user': request.user})
+
+def delete_account(request):
+    return delete_confirm(request)  # alias for compatibility
+
+
+# Role selection view
+def role_select_view(request):
+    """Landing page for role selection - redirects to admin or student login."""
+    return render(request, 'pages/role_select.html')
+
 # email verification is no longer required; the view remains only for
 # compatibility but is effectively disabled.
 #

@@ -6,12 +6,14 @@ from django.conf.urls.static import static
 from .views import home  # Import the home view
 
 urlpatterns = [
-    path('', home, name='home'),  # Add this line for the home view
+    path('', include('users.urls')),  # Role select first
+    path('home/', home, name='home'),
     path('admin/', admin.site.urls),
+    path('panel/', include('adminpanel.urls')),  # Admin panel
     path('products/', include('products.urls')),
     path('cart/', include('cart.urls')),
     path('orders/', include('orders.urls')),
-    path('users/', include('users.urls')),
+    path('users/', include('users.urls')),  # Keep for backward compat
 ]
 
 if settings.DEBUG:

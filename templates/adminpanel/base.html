@@ -15,9 +15,10 @@
 
       <nav class="ap-topbar__nav">
         <a href="{% url 'adminpanel:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">Dashboard</a>
-        <a href="{% url 'adminpanel:orders_list' %}" class="{% if request.resolver_match.url_name in 'orders_list order_detail' %}is-active{% endif %}">Orders</a>
-        <a href="{% url 'adminpanel:users_list' %}" class="{% if request.resolver_match.url_name in 'users_list user_detail' %}is-active{% endif %}">Users</a>
-        <a href="{% url 'adminpanel:products_list' %}" class="{% if request.resolver_match.url_name in 'products_list product_detail' %}is-active{% endif %}">Products</a>
+        <a href="{% url 'adminpanel:reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}is-active{% endif %}">Reports</a>
+        <a href="{% url 'adminpanel:orders_list' %}" class="{% if request.resolver_match.url_name|slice:'6:' in 'orders_list order_detail' %}is-active{% endif %}">Orders</a>
+        <a href="{% url 'adminpanel:users_list' %}" class="{% if request.resolver_match.url_name|slice:'6:' in 'users_list user_detail' %}is-active{% endif %}">Users</a>
+        <a href="{% url 'adminpanel:products_list' %}" class="{% if request.resolver_match.url_name|slice:'6:' in 'products_list product_detail' %}is-active{% endif %}">Products</a>
       </nav>
 
       <div class="ap-topbar__right">

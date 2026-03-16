@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'adminpanel',
     'products',
     'orders',
     'cart',
@@ -81,15 +82,8 @@ WSGI_APPLICATION = 'isyswear.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'dbIsyswear',
-        'USER': 'root',
-        'PASSWORD': 'zxCvbn_m16**',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -138,9 +132,11 @@ STATICFILES_DIRS = [
 # For production: where collectstatic will collect files
 STATIC_ROOT = os.path.join(BASE_DIR, '.static_prod')
 
-# -----------------------------------------------------------------------------
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ----------------------------------------------------------------------------- 
 # Email configuration
-# -----------------------------------------------------------------------------
+# ----------------------------------------------------------------------------- 
 # Development convenience: use the console backend so that every call to
 # django.core.mail.send_mail (and other helpers) simply prints the message to the
 # runserver console. No real network traffic is generated.
@@ -149,26 +145,3 @@ DEFAULT_FROM_EMAIL = 'noreply@isyswear.local'
 
 # Password reset token settings
 PASSWORD_RESET_TIMEOUT = 3600  # 1 hour
-
-# -----------------------------------------------------------------------------
-# To send real email you must switch to an SMTP backend and provide the
-# appropriate host/credentials.  Uncomment and fill in the values below; you
-# can also read them from environment variables (recommended for production).
-#------------------------------------------------------------------------------
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'smtp.gmail.com'             # or your SMTP provider
-# EMAIL_PORT = 587                          # 587 for TLS, 465 for SSL
-# EMAIL_USE_TLS = True                      # or EMAIL_USE_SSL = True
-# EMAIL_HOST_USER = 'your-account@example.com'
-# EMAIL_HOST_PASSWORD = 'your-password-or-api-key'
-# DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-#
-# If you use a third‑party service (SendGrid, Mailgun, etc.) you'll typically
-# receive a host, port, and API key/password from them and configure them here.
-# Be sure to keep credentials out of source control (use env vars or Django's
-# secrets management).
-#
-# After making these changes, restart the development server.  When you create
-# a new user the verification email will actually be delivered to the specified
-# address instead of printed to the console.
-# -----------------------------------------------------------------------------

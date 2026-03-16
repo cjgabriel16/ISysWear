@@ -3,6 +3,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('', views.role_select_view, name='role_select'),
     path('login-register/', views.register, name='login_register'),
     path('login/', views.login_view, name='login'),
     path('register/', views.register, name='register'),
@@ -12,5 +13,6 @@ urlpatterns = [
     path('change-password/', views.change_password, name='change_password'),
     path('password-reset/', views.password_reset, name='password_reset'),
     path('password-reset/<uidb64>/<token>/', views.password_reset_confirm, name='password_reset_confirm'),
+    path('delete-account/', views.delete_account, name='delete_account'),
     # email verification endpoint removed; not used when confirmation is disabled
 ]

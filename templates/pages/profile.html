@@ -12,7 +12,15 @@
     <div class="container">
         <h1>My Profile</h1>
 
-        <div class="profile-content">
+        {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="profile-content"> 
             <!-- Profile Information -->
             <div class="profile-section" id="personal-info-section">
                 <h2>Personal Information</h2>
@@ -22,9 +30,9 @@
                         <label>Username</label>
                         <p>{{ user.username }}</p>
                     </div>
-                    <div class="info-row">
+                <div class="info-row">
                         <label>Full Name</label>
-                        <p>{{ user.full_name|default:"Not provided" }}</p>
+                        <p>{{ profile_form.full_name.value|default:"Not provided" }}</p>
                     </div>
                     <div class="info-row">
                         <label>Email Address</label>
@@ -32,12 +40,12 @@
                     </div>
                     <div class="info-row">
                         <label>Phone Number</label>
-                        <p>{{ user.phone_number|default:"Not provided" }}</p>
+                        <p>{{ profile_form.phone_number.value|default:"Not provided" }}</p>
                     </div>
                     <div class="info-row">
                         <label>Address</label>
-                        <p>{{ user.address|default:"Not provided" }}</p>
-                    </div>
+                        <p>{{ profile_form.address.value|default:"Not provided" }}</p>
+                    </div> 
                     <div class="info-row">
                         <label>Member Since</label>
                         <p>{{ user.date_joined|date:"M d, Y" }}</p>
@@ -186,14 +194,14 @@
                     <button class="btn-danger" id="logout-btn" data-logout-url="{% url 'logout' %}">
                         <i class="fas fa-sign-out-alt"></i> Logout
                     </button>
-                    <button class="btn-danger" onclick="alert('Account deletion feature coming soon')" style="opacity: 0.6; cursor: not-allowed;">
-                        <i class="fas fa-trash"></i> Delete Account (Coming Soon)
-                    </button>
+                    <a href="{% url 'delete_account' %}" class="btn-danger" onclick="return confirm('Are you sure you want to delete your account? This cannot be undone.');">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </a> 
                 </div>
             </div>
         </div>
     </div>
-</div>
+ 
 
 <!-- script to toggle edit form -->
 <script>
