@@ -40,9 +40,9 @@
                     </div>
 
         
-                    <button type="submit" class="btn-primary btn-place-order">
-                        <i class="fas fa-check"></i> Place Order
-                    </button>
+                   <button type="submit" name="place_order_all" class="btn-primary btn-place-order">
+    <i class="fas fa-check"></i> Place Order
+</button>
                 </form>
             </div>
 
@@ -53,7 +53,7 @@
                         <div class="order-item">
                             <div class="item-details">
                                 <h4>{{ item.uniform.name }}</h4>
-                                <p class="item-meta">{{ item.uniform.size }} - {{ item.uniform.color }}</p>
+                                <p class="item-meta">{{ item.selected_size|default:item.uniform.size }} - {{ item.uniform.color }}</p>
                                 <p class="item-qty">Qty: {{ item.quantity }}</p>
                             </div>
                             <div class="item-actions">
@@ -63,14 +63,14 @@
                               <div class="item-buttons">
     <form method="POST" style="display: inline;">
         {% csrf_token %}
-        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <input type="hidden" name="item_id" value="{{ item.uniform.id }}">
         <button type="submit" name="delete_item" class="btn-remove" title="Remove item">
             <!-- remove icon here -->
         </button>
     </form>
     <form method="POST" style="display: inline;">
         {% csrf_token %}
-        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <input type="hidden" name="item_id" value="{{ item.uniform.id }}">
         <button type="submit" name="place_order_single" class="btn-order-item" title="Order this item">
             <i class="fas fa-check"></i> Order
         </button>

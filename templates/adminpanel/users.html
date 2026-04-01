@@ -5,6 +5,19 @@
 {% block content %}
 <div class="page-header">
     <h1>User Management</h1>
+    
+    {% if unused_count > 0 %}
+    <div class="cleanup-section">
+        <span class="badge badge-warning">Unused: {{ unused_count }}</span>
+        <form method="post" style="display: inline-block;" onsubmit="return confirm('Delete {{ unused_count }} unused users?\\nThey have no orders and no assigned products.\\nThis cannot be undone.');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cleanup_unused">
+            <input type="hidden" name="confirm" value="yes">
+            <button type="submit" class="btn btn-sm btn-danger">Delete Unused Users</button>
+        </form>
+    </div>
+    {% endif %}
+    
     <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-secondary">&larr; Back to Dashboard</a>
 </div>
 
@@ -38,6 +51,9 @@
                     <span class="badge badge-staff">Staff</span>
                     {% else %}
                     <span class="badge badge-user">User</span>
+                    {% if user.orders_count == 0 and user.assigned_count == 0 %}
+                    <span class="badge badge-unused">Unused</span>
+                    {% endif %}
                     {% endif %}
                 </td>
                 <td>{{ user.date_joined|date:"M d, Y" }}</td>
@@ -128,6 +144,14 @@
     background-color: #6c757d;
     color: white;
 }
+.badge-unused {
+    background-color: #dc3545;
+    color: white;
+}
+.cleanup-section {
+    margin-bottom: 10px;
+}
+
 .empty-state {
     text-align: center;
     padding: 40px;

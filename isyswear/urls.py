@@ -12,7 +12,7 @@ urlpatterns = [
     path('panel/', include('adminpanel.urls')),  # Admin panel
     path('products/', include('products.urls')),
     path('cart/', include('cart.urls')),
-    path('orders/', include('orders.urls')),
+    path('orders/', include('orders.urls', namespace='orders')),
     path('users/', include('users.urls')),  # Keep for backward compat
 ]
 

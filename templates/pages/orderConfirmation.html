@@ -21,13 +21,13 @@
             <div class="order-details-card">
                 <div class="order-header">
                     <h2>Order Details</h2>
-                    <span class="order-number">Order #{{ order.order_number }}</span>
+                    <span class="order-number">Order #{{ order.id }}</span>
                 </div>
 
                 <div class="order-info-grid">
                     <div class="info-item">
                         <label>Order Date</label>
-                        <p>{{ order.created_at|date:"M d, Y" }}</p>
+                        <p>{{ order.order_date|date:"M d, Y" }}</p>
                     </div>
                     <div class="info-item">
                         <label>Status</label>
@@ -39,19 +39,20 @@
                     </div>
                     <div class="info-item">
                         <label>Delivery Address</label>
-                        <p>{{ order.delivery_address }}</p>
+                        <p>{{ order.address }}</p>
                     </div>
                 </div>
             </div>
-
+{% if order %}
+{% endif %}
             <div class="ordered-items">
                 <h3>Items in Your Order</h3>
                 <div class="items-list">
                     {% for item in order.items.all %}
                         <div class="item-row">
                             <div class="item-info">
-                                <h4>{{ item.uniform.name }}</h4>
-                                <p class="item-specs">{{ item.uniform.size }} - {{ item.uniform.color }}</p>
+                                <h4>{{ item.product_name }}</h4>
+                                <p class="item-specs">{{ item.product_id }} - Standard</p>
                             </div>
                             <div class="item-qty">Qty: {{ item.quantity }}</div>
                             <div class="item-price">

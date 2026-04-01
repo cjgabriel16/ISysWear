@@ -40,7 +40,88 @@
 
     <div class="user-actions-card">
         <h2>Actions</h2>
-        <div class="action-buttons">\n            {% if not u.is_superuser %}\n            <form method="post" action="" style="display: inline;" onsubmit="return confirm('Toggle staff status?');">\n                {% csrf_token %}\n                <input type="hidden" name="action" value="toggle_staff">\n                <button type="submit" class="btn btn-warning">\n                    {% if u.is_staff %}Remove Staff{% else %}Make Staff{% endif %}\n                </button>\n            </form>\n            {% endif %}\n            <form method="post" action="" style="display: inline;" onsubmit="return confirm('Toggle active status?');">\n                {% csrf_token %}\n                <input type="hidden" name="action" value="toggle_active">\n                <button type="submit" class="btn {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">\n                    {% if u.is_active %}Deactivate{% else %}Activate{% endif %}\n                </button>\n            </form>\n            {% if not u.is_staff and u.orders.exists %}\n            <a href="{% url 'adminpanel:student_order_detail' u.id %}" class="btn btn-info">View Orders</a>\n            {% endif %}\n        </div>\n    </div>\n\n    {% if not u.is_staff and u.orders.exists %}\n    <div class="user-orders-section">\n        <h2>User Orders ({{ u.orders.count }})</h2>\n        <table class="data-table">\n            <thead>\n                <tr>\n                    <th>ID</th>\n                    <th>Date</th>\n                    <th>Status</th>\n                    <th>Total</th>\n                    <th>View</th>\n                </tr>\n            </thead>\n            <tbody>\n                {% for order in u.orders.all|slice:\":5\" %}\n                <tr>\n                    <td>#{{ order.id }}</td>\n                    <td>{{ order.order_date|date:'M d, Y' }}</td>\n                    <td>{{ order.status|title }}</td>\n                    <td>${{ order.total_amount|floatformat:2 }}</td>\n                    <td><a href="{% url 'adminpanel:order_detail' order.id %}" class="btn btn-sm btn-primary">Details</a></td>\n                </tr>\n                {% endfor %}\n            </tbody>\n        </table>\n    </div>\n    {% endif %}\n</div>
+        <div class="action-buttons">
+            {% if not u.is_superuser %}
+            <form method="post" action="" style="display: inline;" onsubmit="return confirm('Toggle staff status?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle_staff">
+                <button type="submit" class="btn btn-warning">
+                    {% if u.is_staff %}Remove Staff{% else %}Make Staff{% endif %}
+                </button>
+            </form>
+            {% endif %}
+            <form method="post" action="" style="display: inline;" onsubmit="return confirm('Toggle active status?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle_active">
+                <button type="submit" class="btn {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">
+                    {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+                </button>
+            </form>
+            {% if not u.is_staff and u.orders.exists %}
+            <a href="{% url 'adminpanel:student_order_detail' u.id %}" class="btn btn-info">View Orders</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if not u.is_staff and u.orders.exists %}
+    <div class="user-orders-section">
+        <h2>User Orders ({{ u.orders.count }})</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in u.orders.all|slice:\":5\" %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.order_date|date:'M d, Y' }}</td>
+                    <td>{{ order.status|title }}</td>
+                    <td>${{ order.total_amount|floatformat:2 }}</td>
+                    <td><a href="{% url 'adminpanel:order_detail' order.id %}" class="btn btn-sm btn-primary">Details</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    {% if profile and profile.assigned_products.exists %}
+    <div class="user-products-section">
+        <h2>Assigned Products ({{ profile.assigned_products.count }})</h2>
+        <p><a href="{% url 'adminpanel:products_list' %}?user_id={{ u.id }}" class="btn btn-primary">Manage in Products</a></p>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Size/Gender</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Assigned Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in profile.assigned_products.all|slice:":10" %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.get_size_display }} / {{ product.get_gender_display }}</td>
+                        <td>${{ product.price|floatformat:2 }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>{{ product.assigned_students.count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
 
 <style>
 .user-detail-grid {
@@ -87,6 +168,19 @@ dd {
 }
 .action-buttons form {
     margin-right: 10px;
+}
+.user-orders-section, .user-products-section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    grid-column: 1 / -1;
+}
+.user-orders-section h2, .user-products-section h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
 }
 @media (max-width: 768px) {
     .user-detail-grid {

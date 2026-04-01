@@ -103,7 +103,13 @@ def profile(request):
         initial['email'] = request.user.email
         form = ProfileForm(initial=initial)
 
-    return render(request, 'pages/profile.html', {'profile_form': form})
+    total_spent = sum(order.total_amount for order in request.user.orders.all())
+    completed_orders = request.user.orders.filter(status='delivered').count()
+    return render(request, 'pages/profile.html', {
+        'profile_form': form,
+        'total_spent': total_spent,
+        'completed_orders': completed_orders
+    })
 
 @login_required
 def change_password(request):

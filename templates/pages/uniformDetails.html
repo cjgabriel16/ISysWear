@@ -37,7 +37,7 @@
                         <img src="{% static 'images/wed.jpg' %}" alt="{{ uniform.name }}" class="main-image static-fallback">
                     {% elif uniform.id == 8 %}
                         <img src="{% static 'images/thu.jpg' %}" alt="{{ uniform.name }}" class="main-image static-fallback">
-{% elif uniform.id == 9 %}
+                    {% elif uniform.id == 9 %}
                         <img src="{% static 'images/newlace.jpg' %}" alt="{{ uniform.name }}" class="main-image static-fallback">
                     {% else %}
                         {# Default fallback based on gender #}
@@ -57,7 +57,7 @@
                 <div class="product-metadata">
                     <div class="meta-item">
                         <strong>Size:</strong>
-                        <span>Size may vary</span>
+                        <span id="size-display">Multiple sizes available</span>
                     </div>
                     <div class="meta-item">
                         <strong>Gender:</strong>
@@ -73,7 +73,34 @@
                     </div>
                 </div>
 
+                {% if uniform.id == 9 %}
+                    <div class="size-section">
+                        <h4>Size</h4>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; font-weight: 600;">
+                            One Size Fits All
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="size-section">
+                        <h4>Select Your Size</h4>
+                        <div class="size-buttons">
+                            <button type="button" class="size-btn" data-size="XS">XS</button>
+                            <button type="button" class="size-btn" data-size="S">S</button>
+                            <button type="button" class="size-btn" data-size="M">M</button>
+                            <button type="button" class="size-btn" data-size="L">L</button>
+                            <button type="button" class="size-btn" data-size="XL">XL</button>
+                            <button type="button" class="size-btn" data-size="XXL">XXL</button>
+                            <button type="button" class="size-btn" data-size="XXXL">XXXL</button>
+                        </div>
+                        <p><strong>Please select a size</strong> <span id="selected-size-text"></span></p>
+                        <div class="size-chart">
+                            {{ uniform.get_size_display|linebreaks }}
+                        </div>
+                    </div>
+                {% endif %}
+
                 <div class="price-section">
+
 <h2 class="price">₱{{ uniform.price|floatformat:2 }}</h2>
                     <p class="price-note">Competitive pricing on quality uniforms</p>
                 </div>
@@ -87,6 +114,7 @@
                 {% if uniform.stock > 0 %}
                     <form method="POST" action="{% url 'add_to_cart' uniform.id %}" class="add-to-cart-form">
                         {% csrf_token %}
+                        <input type="hidden" name="size" id="selected_size" value="{% if uniform.id == 9 %}One Size{% else %} {% endif %}">
                         <div class="quantity-selector">
                             <label for="quantity">Quantity:</label>
                             <div class="quantity-input">
@@ -139,6 +167,27 @@ document.addEventListener('DOMContentLoaded', function() {
     const decreaseBtn = document.getElementById('decrease-qty');
     const increaseBtn = document.getElementById('increase-qty');
     const qtyInput = document.getElementById('quantity');
+
+    if (decreaseBtn) {
+        decreaseBtn.addEventListener('click', function() {
+            if (qtyInput.value > 1) {
+                qtyInput.value = parseInt(qtyInput.value) - 1;
+            }
+        });
+    }
+
+    // Size selector - moved outside conditional
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    if (sizeButtons.length > 0) {
+        sizeButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                sizeButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('selected_size').value = this.dataset.size;
+                document.getElementById('selected-size-text').textContent = this.dataset.size;
+            });
+        });
+    }
 
     if (decreaseBtn) {
         decreaseBtn.addEventListener('click', function() {

@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.db.models import Sum
@@ -9,7 +9,8 @@ from django.shortcuts import redirect
 
 from products.models import Uniform
 from orders.models import Order
-
+from django.db.models import Count
+from users.models import Profile
 
 def _is_admin(user):
     return user.is_authenticated and (user.is_staff or user.is_superuser)
@@ -95,8 +96,41 @@ def reports(request):
 
 @admin_required
 def users_list(request):
-    qs = User.objects.all().order_by("-date_joined")
-    return render(request, "adminpanel/users.html", {"users": qs})
+    qs = User.objects.annotate(
+        orders_count=Count('orders'),
+        assigned_count=Count('profile__assigned_products', distinct=True)
+    ).order_by("-date_joined")
+
+    unused_users = User.objects.filter(
+        is_superuser=False,
+        is_staff=False,
+        is_active=True
+    ).annotate(
+        orders_count=Count('orders'),
+        assigned_count=Count('profile__assigned_products', distinct=True)
+    ).filter(
+        orders_count=0,
+        assigned_count=0
+    )
+
+    unused_count = unused_users.count()
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'cleanup_unused':
+            confirm = request.POST.get('confirm')
+            if confirm == 'yes':
+                deleted_count, _ = unused_users.delete()
+                messages.success(request, f'Successfully deleted {deleted_count} unused user(s).')
+            else:
+                messages.warning(request, 'Cleanup cancelled.')
+            return redirect('adminpanel:users_list')
+
+    return render(request, "adminpanel/users.html", {
+        "users": qs,
+        "unused_count": unused_count,
+        "unused_users": unused_users  # for template row marking
+    })
 
 
 @admin_required
@@ -128,8 +162,62 @@ def user_detail(request, user_id: int):
 
 @admin_required
 def products_list(request):
+    from django.db.models import Count
+    from users.models import Profile
+    from django.contrib.auth.models import User
+    from django.shortcuts import get_object_or_404
+    from django.db import ProgrammingError
+
+    user_id = request.GET.get('user_id')
     qs = Uniform.objects.all().order_by("-created_at")
-    return render(request, "adminpanel/products.html", {"products": qs})
+    
+    # Safe M2M queries - fallback if table missing
+    try:
+        qs = qs.annotate(assigned_count=Count('assigned_students'))
+        has_m2m = True
+    except ProgrammingError:
+        has_m2m = False
+        messages.info(request, 'Products alignment features loading... Run `python manage.py makemigrations users && migrate` for full functionality.')
+    
+    if user_id and has_m2m:
+        try:
+            user = get_object_or_404(User, id=user_id)
+            profile = getattr(user, 'profile', None)
+            if profile:
+                qs = qs.filter(assigned_students__profile__user=user)
+        except ProgrammingError:
+            pass
+    
+    if request.method == 'POST' and has_m2m:
+        action = request.POST.get('action')
+        if action == 'toggle_assign':
+            try:
+                product_id = int(request.POST['product_id'])
+                target_user_id = request.POST.get('target_user_id') or user_id
+                if target_user_id:
+                    target_user = User.objects.get(id=target_user_id)
+                    target_profile, _ = Profile.objects.get_or_create(user=target_user)
+                    product = get_object_or_404(Uniform, id=product_id)
+                    if product in target_profile.assigned_products.all():
+                        target_profile.assigned_products.remove(product)
+                        messages.success(request, f'Removed {product.name} from {target_user.username}')
+                    else:
+                        target_profile.assigned_products.add(product)
+                        messages.success(request, f'Added {product.name} to {target_user.username}')
+                    return redirect('adminpanel:products_list', user_id=target_user_id)
+            except (ProgrammingError, ValueError):
+                messages.error(request, 'Assignment failed - run migrations first.')
+    
+    users = User.objects.filter(is_staff=False).order_by('username')
+    
+    context = {
+        'products': qs,
+        'users': users,
+        'selected_user': user_id,
+        'selected_user_obj': User.objects.filter(id=user_id).first() if user_id else None,
+        'm2m_ready': has_m2m
+    }
+    return render(request, "adminpanel/products.html", context)
 
 
 @admin_required

@@ -40,7 +40,7 @@
                                         </div>
                                         <div class="product-details-small">
                                             <h4>{{ item.uniform.name }}</h4>
-                                            <p class="details">{{ item.uniform.size }} - {{ item.uniform.color }}</p>
+<p class="details">{{ item.selected_size|default:item.uniform.size }} - {{ item.uniform.color }}</p>
                                         </div>
                                     </td>
                                     <td class="price">₱{{ item.uniform.price }}</td>

@@ -9,6 +9,31 @@
 </div>
 
 {% if products %}
+<!-- User Filter -->
+<div class="filter-section">
+    <form method="get" class="filter-form">
+        <label for="user_filter">Filter by Student:</label>
+        <select name="user_id" id="user_filter" onchange="this.form.submit()">
+            <option value="">-- All Products --</option>
+            {% for user in users %}
+            <option value="{{ user.id }}" {% if selected_user == user.id|stringformat:"s" %}selected{% endif %}>
+                {{ user.username }} {% if selected_user_obj == user %}({{ user.profile.full_name|default:"No name" }}){% endif %}
+            </option>
+            {% endfor %}
+        </select>
+    </form>
+    {% if selected_user_obj %}
+    <div class="filter-info">
+        Showing products assigned to <strong>{{ selected_user_obj.username }}</strong> ({{ products|length }})
+    </div>
+    {% endif %}
+    {% if not m2m_ready %}
+    <div class="alert alert-warning">
+        <strong>M2M Ready:</strong> Run `python manage.py makemigrations users && python manage.py migrate` to enable assign/filter features.
+    </div>
+    {% endif %}
+</div>
+
 <div class="table-responsive">
     <table class="data-table">
         <thead>
@@ -20,6 +45,7 @@
                 <th>Gender</th>
                 <th>Color</th>
                 <th>Stock</th>
+                <th>Assigned</th>
                 <th>Created</th>
                 <th>Actions</th>
             </tr>
@@ -42,15 +68,30 @@
                     <span class="stock-badge stock-out">Out of Stock</span>
                     {% endif %}
                 </td>
+                <td>
+                    <span class="assigned-badge">{{ product.assigned_count|default:0 }}</span>
+                </td>
                 <td>{{ product.created_at|date:"M d, Y" }}</td>
                 <td>
                     <a href="{% url 'adminpanel:product_detail' product.id %}" class="btn btn-sm btn-primary">View</a>
+                    {% if selected_user %}
+                    <form method="post" style="display: inline;" class="toggle-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="toggle_assign">
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="hidden" name="target_user_id" value="{{ selected_user }}">
+                        <button type="submit" class="btn btn-sm btn-{% if product in selected_user_obj.profile.assigned_products.all %}danger{% else %}success{% endif %}">
+                            {% if product in selected_user_obj.profile.assigned_products.all %}Remove{% else %}Assign{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+
 {% else %}
 <div class="empty-state">
     <p>No products found.</p>
@@ -81,6 +122,14 @@
 }
 .btn-primary {
     background-color: #007bff;
+    color: white;
+}
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+.btn-danger {
+    background-color: #dc3545;
     color: white;
 }
 .btn-sm {
@@ -127,11 +176,55 @@
     background-color: #dc3545;
     color: white;
 }
+.assigned-badge {
+    background-color: #17a2b8;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+.filter-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.filter-form select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.filter-info {
+    margin-left: 20px;
+    padding: 8px 12px;
+    background: #e9ecef;
+    border-radius: 4px;
+    font-weight: 500;
+}
+.toggle-form button {
+    margin-left: 5px;
+}
 .empty-state {
     text-align: center;
     padding: 40px;
     background: #f8f9fa;
     border-radius: 8px;
+}
+@media (max-width: 768px) {
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-info {
+        margin-left: 0;
+        margin-top: 10px;
+    }
 }
 </style>
 {% endblock %}

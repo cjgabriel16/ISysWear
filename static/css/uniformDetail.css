@@ -142,6 +142,90 @@
     font-weight: 600;
 }
 
+/* Size Section - NEW */
+.size-section {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin: 20px 0;
+}
+
+.size-section h4 {
+    margin-bottom: 16px;
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.size-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.size-btn {
+    padding: 10px 16px;
+    border: 2px solid #ddd;
+    background: white;
+    color: var(--text-dark);
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Ubuntu', sans-serif;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.size-btn:hover {
+    border-color: var(--brand-green-dark);
+    background: var(--brand-green-dark);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.size-btn.active {
+    border-color: var(--brand-green-dark);
+    background: var(--brand-green-dark);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,128,0,0.3);
+}
+
+#selected-size-text {
+    font-weight: 600;
+    color: var(--brand-green-dark);
+}
+
+.size-chart {
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    max-height: 200px;
+    overflow-y: auto;
+    border-left: 4px solid var(--brand-green-dark);
+}
+
+/* Responsive sizes */
+@media (max-width: 768px) {
+    .size-buttons {
+        justify-content: center;
+    }
+    
+    .size-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
 /* Price Section */
 .price-section {
     margin: 30px 0;

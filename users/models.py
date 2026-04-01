@@ -9,6 +9,7 @@ class Profile(models.Model):
     full_name = models.CharField(max_length=150, blank=True, null=True)
     phone_number = models.CharField(max_length=20, blank=True, null=True)
     address = models.TextField(blank=True, null=True)
+    assigned_products = models.ManyToManyField('products.Uniform', blank=True, related_name='assigned_students')
 
     def __str__(self):
         return f"Profile: {self.user.username}"

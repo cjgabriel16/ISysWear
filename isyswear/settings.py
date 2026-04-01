@@ -21,12 +21,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-k31vb=qxtmh^05qm7w(h&q+72o%c(sy7$kaj&styj_+q5em85j'
+SECRET_KEY = 'django-insecure-isyswear-fixed-2026-k#9z!p2m$x7q8w3e4r5t6y7u8i9o0p1a2s3d4f5g6h7j8k9l0m1n2b3v4c5x6z7!@#'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '*.localhost']
+
 
 
 # Application definition
@@ -82,10 +83,19 @@ WSGI_APPLICATION = 'isyswear.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'dbIsyswear',
+        'USER': 'root',
+        'PASSWORD': 'zxCvbn_m16**',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
+
+
 
 
 # Password validation

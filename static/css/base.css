@@ -227,6 +227,37 @@ body {
         opacity: 0;
     }
 }
+.alert {
+    position: relative;       /* CRITICAL: This acts as the anchor for the button */
+    background-color: #E48AA9;
+    padding: 20px 50px 20px 20px; /* Extra 50px on the right for the button space */
+    border: 1px solid rgb(221, 221, 221);
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+}
+
+/* The "X" Button */
+.alert-close {
+    position: absolute;       /* Pushes it out of the text flow */
+    top: 10px;                /* Distance from the top edge */
+    right: 15px;              /* Distance from the right edge */
+    
+    background: none;
+    border: none;
+    font-size: 24px;          /* Makes the X look bigger and cleaner */
+    font-weight: bold;
+    color: #999999;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.alert-close:hover {
+    color: #ff0000;           /* Turns red when you hover to show it's a 'close' action */
+}
 
 .alert::before {
     content: '';
