@@ -1,0 +1,48 @@
+{% load static %}
+<div class="product-card">
+    <div class="product-image">
+        {% if uniform.image %}
+            <img src="{{ uniform.image.url }}" alt="{{ uniform.name }}">
+        {% else %}
+            {% if uniform.id == 1 %}
+                <img src="{% static 'images/mdfem.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 2 %}
+                <img src="{% static 'images/mdmale.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 3 %}
+                <img src="{% static 'images/tdfem.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 4 %}
+                <img src="{% static 'images/tdmale.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 5 %}
+                <img src="{% static 'images/slacksF.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 6 %}
+                <img src="{% static 'images/slacksM.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 7 %}
+                <img src="{% static 'images/wed.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 8 %}
+                <img src="{% static 'images/thu.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% elif uniform.id == 9 %}
+                <img src="{% static 'images/newlace.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+            {% else %}
+                {% if uniform.gender == 'Female' or uniform.gender == 'F' %}
+                    <img src="{% static 'images/wed.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                {% else %}
+                    <img src="{% static 'images/thu.jpg' %}" alt="{{ uniform.name }}" class="static-fallback">
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        {% if uniform.stock == 0 %}
+            <div class="out-of-stock">Out of Stock</div>
+        {% endif %}
+    </div>
+    <div class="product-details">
+        <h3>{{ uniform.name }}</h3>
+        <p class="product-size">{{ size_label|default:uniform.get_size_display }}</p>
+        <p class="product-gender">{{ uniform.get_gender_display|default:uniform.gender }}</p>
+        <p class="product-price">₱{{ uniform.price|floatformat:2 }}</p>
+        {% if uniform.stock > 0 %}
+            <a href="{% url 'uniform_detail' pk=uniform.id %}" class="btn-secondary">View & Order</a>
+        {% else %}
+            <button class="btn-secondary" disabled>Out of Stock</button>
+        {% endif %}
+    </div>
+</div>

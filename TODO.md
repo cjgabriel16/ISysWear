@@ -1,1 +1,8 @@
-# TODO: Fix NoReverseMatch for 'orderHistory' in base.html&#10;&#10;## Plan Implementation Steps&#10;1. [ ] Create TODO.md with steps (current)&#10;2. [x] Analyze files and confirm plan&#10;3. [ ] Edit templates/base.html: Replace both 'orderHistory' URL reverses with 'orders:order_history'&#10;4. [ ] Test: Run server, login, verify Orders nav link works (redirects to /orders/history/ showing user's orders)&#10;5. [ ] Update TODO.md with completion&#10;6. [ ] attempt_completion&#10;
+# Fix "error after student login" - Empty featured products on home
+
+## Steps:
+- [x] Step 1: Fixed home view ✓
+- [x] Step 2: Shell confirmed DB query ✓
+- [x] Step 3: Dev server running ✓
+- [x] Step 4: Found secondary error: templates/components/product_card.html has invalid `{% load static url %}` → fixed to `{% load static %}` ✓
+- [x] Step 5: Complete - login → home → shop all work
