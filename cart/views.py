@@ -82,7 +82,7 @@ def checkout(request):
             # Clear entire cart
             request.session['cart'] = {}
             request.session['last_order_id'] = order.id
-            return redirect('order_confirmation')
+            return redirect('orders:order_confirmation')
 
         # ── "Order" single item button ────────────────────────────
         elif 'place_order_single' in request.POST:
@@ -112,7 +112,7 @@ def checkout(request):
                 cart.pop(str(item_id), None)
                 request.session['cart'] = cart
                 request.session['last_order_id'] = order.id
-            return redirect('order_confirmation')
+            return redirect('orders:order_confirmation')
 
         # ── "Delete" single item button ───────────────────────────
         elif 'delete_item' in request.POST:

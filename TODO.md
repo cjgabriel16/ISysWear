@@ -1,8 +1,7 @@
-# Fix "error after student login" - Empty featured products on home
+# Task: Make /panel/orders/8/update/ work with notifications
 
 ## Steps:
-- [x] Step 1: Fixed home view ✓
-- [x] Step 2: Shell confirmed DB query ✓
-- [x] Step 3: Dev server running ✓
-- [x] Step 4: Found secondary error: templates/components/product_card.html has invalid `{% load static url %}` → fixed to `{% load static %}` ✓
-- [x] Step 5: Complete - login → home → shop all work
+- [x] 1. Update adminpanel/views.py: enhance update_order_status for GET/POST + email notification
+- [x] 2. Create templates/adminpanel/order_update.html edit form
+- [x] 3. Verify Order 8 exists (shell/admin) - Run `python manage.py shell` manually if needed
+- [x] 4. Test: runserver, login admin, visit URL, update, check console email

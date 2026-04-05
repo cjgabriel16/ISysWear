@@ -57,7 +57,7 @@
         <h2>Order Summary</h2>
         <div class="order-total">
             <span>Total Amount:</span>
-            <strong>${{ order.total_amount|floatformat:2 }}</strong>
+            <strong>₱{{ order.total_amount|floatformat:2 }}</strong>
         </div>
     </div>
 </div>
@@ -166,4 +166,5 @@
 }
 </style>
 {% endblock %}
+
 

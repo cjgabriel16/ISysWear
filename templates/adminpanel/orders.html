@@ -30,7 +30,7 @@
                 <td>{{ order.customer_name }}</td>
                 <td>{{ order.email }}</td>
                 <td>{{ order.phone|default:"N/A" }}</td>
-                <td>${{ order.total_amount|floatformat:2 }}</td>
+                <td>₱{{ order.total_amount|floatformat:2 }}</td>
                 <td>
                     <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
                 </td>

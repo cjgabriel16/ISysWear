@@ -22,7 +22,7 @@
     </div>
     <div class="summary-box">
         <h3>Total Revenue</h3>
-        <p class="summary-value">${{ kpis.revenue_total|floatformat:2 }}</p>
+        <p class="summary-value">₱{{ kpis.revenue_total|floatformat:2 }}</p>
     </div>
 </div>
 
@@ -47,7 +47,7 @@
             <tr>
                 <td>#{{ order.id }}</td>
                 <td>{{ order.customer_name }}</td>
-                <td>${{ order.total_amount|floatformat:2 }}</td>
+                <td>₱{{ order.total_amount|floatformat:2 }}</td>
                 <td>
                     <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
                 </td>
@@ -169,4 +169,5 @@
 }
 </style>
 {% endblock %}
+
 

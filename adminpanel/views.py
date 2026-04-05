@@ -99,7 +99,7 @@ def users_list(request):
     qs = User.objects.annotate(
         orders_count=Count('orders'),
         assigned_count=Count('profile__assigned_products', distinct=True)
-    ).order_by("-date_joined")
+    ).prefetch_related('orders', 'profile').order_by("-date_joined")
 
     unused_users = User.objects.filter(
         is_superuser=False,
@@ -243,14 +243,38 @@ def order_detail(request, order_id: int):
 
 @admin_required
 def update_order_status(request, order_id: int):
+    order = get_object_or_404(Order, id=order_id)
+    
     if request.method == 'POST':
-        order = get_object_or_404(Order, id=order_id)
+        old_status = order.status
+        
+        # Update fields
+        order.customer_name = request.POST.get('customer_name', order.customer_name)
+        order.email = request.POST.get('email', order.email)
+        order.phone = request.POST.get('phone', order.phone)
+        order.address = request.POST.get('address', order.address)
+        order.total_amount = request.POST.get('total_amount', order.total_amount)
         new_status = request.POST.get('status')
-        if new_status:
+        if new_status in dict(Order.STATUS_CHOICES):
             order.status = new_status
-            order.save()
+        
+        order.save()
+        
+        # Send notification email
+        from django.core.mail import send_mail
+        subject = f'Order #{order.id} Status Update'
+        message = f'Dear {order.customer_name},\n\nYour order #{order.id} status has been updated from {old_status} to {order.status.upper()}.\n\nTotal: ₱{order.total_amount}\n\nThank you!'
+        send_mail(
+            subject,
+            message,
+            'noreply@isyswear.local',
+            [order.email],
+            fail_silently=False,
+        )
+        messages.success(request, f"Order #{order.id} updated successfully. Student can now view the updated status in their account.")
         return redirect('adminpanel:order_detail', order_id=order_id)
-    return redirect('adminpanel:orders_list')
+    
+    return render(request, 'adminpanel/order_update.html', {'order': order})
 
 def admin_login_view(request):
     if request.method == 'POST':

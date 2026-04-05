@@ -55,7 +55,7 @@
             <tr>
                 <td>{{ product.id }}</td>
                 <td>{{ product.name }}</td>
-                <td>${{ product.price|floatformat:2 }}</td>
+                <td>₱{{ product.price|floatformat:2 }}</td>
                 <td>{{ product.get_size_display }}</td>
                 <td>{{ product.get_gender_display }}</td>
                 <td>{{ product.color|default:"-" }}</td>
