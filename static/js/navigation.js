@@ -1,5 +1,60 @@
 // Navbar Dropdown Toggle
 document.addEventListener('DOMContentLoaded', function() {
+    // Mobile Menu Toggle
+    const hamburgerBtn = document.querySelector('.hamburger-btn');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const mobileNavLinks = mobileNav?.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu(open = null) {
+        const isOpen = mobileNav.classList.contains('active');
+        if (open !== null) {
+            if (open && !isOpen || !open && isOpen) return;
+        }
+
+        mobileNav.classList.toggle('active');
+        hamburgerBtn.classList.toggle('active');
+        hamburgerBtn.setAttribute('aria-expanded', hamburgerBtn.classList.contains('active'));
+        document.body.classList.toggle('menu-open');
+    }
+
+    if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileMenu();
+        });
+    }
+
+    if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', toggleMobileMenu);
+    }
+
+    if (mobileNavLinks) {
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+    }
+
+    // Close on overlay/escape/outside
+    document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('active') && !e.target.closest('.navbar') && !e.target.closest('.mobile-nav')) {
+            toggleMobileMenu(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+            toggleMobileMenu(false);
+        }
+    });
+
+    // Close on window resize >768px
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && mobileNav.classList.contains('active')) {
+            toggleMobileMenu(false);
+        }
+    });
+
     const userBtn = document.querySelector('.user-btn');
     const dropdownMenu = document.querySelector('.dropdown-menu');
 
