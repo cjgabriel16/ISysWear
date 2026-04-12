@@ -128,61 +128,9 @@
                             <p>Update your account password</p>
                         </div>
                     </a>
-                    <div class="setting-item" style="cursor: default;">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email Address</h4>
-                            <p>{{ user.email }}</p>
-                        </div>
-                    </div>
-                    <a href="#notifications" class="setting-item">
-                        <i class="fas fa-bell"></i>
-                        <div>
-                            <h4>Notifications</h4>
-                            <p>Manage notification preferences</p>
-                        </div>
-                    </a>
-                    <a href="#privacy" class="setting-item">
-                        <i class="fas fa-shield-alt"></i>
-                        <div>
-                            <h4>Privacy Settings</h4>
-                            <p>Control your privacy and data</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
 
-            <!-- Statistics -->
-            <div class="profile-section">
-                <h2>Your Statistics</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-shopping-bag"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h4>Total Orders</h4>
-                            <p class="stat-value">{{ user.orders.count }}</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-dollar-sign"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h4>Total Spent</h4>
-                            <p class="stat-value">₱{{ total_spent|floatformat:2 }}</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div class="stat-content">
-                            <h4>Completed Orders</h4>
-                            <p class="stat-value">{{ completed_orders }}</p>
-                        </div>
-                    </div>
+
+
                 </div>
             </div>
 

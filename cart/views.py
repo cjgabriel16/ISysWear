@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from products.views import SAMPLE_UNIFORMS
+from products.models import Uniform
 from orders.models import Order, OrderItem  # ← this line must be correct
 
 def cart_view(request):
@@ -10,9 +10,7 @@ def cart_view(request):
     for pk_str, data in raw.items():
         try:
             pk = int(pk_str)
-            uniform = next((u for u in SAMPLE_UNIFORMS if u.id == pk), None)
-            if uniform is None:
-                continue
+            uniform = get_object_or_404(Uniform, id=pk)
         except ValueError:
             continue
         if isinstance(data, dict):
@@ -39,9 +37,7 @@ def checkout(request):
     for pk_str, data in raw.items():
         try:
             pk = int(pk_str)
-            uniform = next((u for u in SAMPLE_UNIFORMS if u.id == pk), None)
-            if uniform is None:
-                continue
+            uniform = get_object_or_404(Uniform, id=pk)
         except ValueError:
             continue
         if isinstance(data, dict):
@@ -128,9 +124,7 @@ def add_to_cart(request, pk):
     if request.method != 'POST':
         return redirect('uniform_detail', pk=pk)
     
-    uniform = next((u for u in SAMPLE_UNIFORMS if u.id == pk), None)
-    if uniform is None:
-        return redirect('uniforms')
+    uniform = get_object_or_404(Uniform, id=pk)
     
     try:
         qty = int(request.POST.get('quantity', 1))

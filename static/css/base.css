@@ -1,18 +1,14 @@
 :root {
-    /* Project-wide palette now using dark/light pink from provided image */
-    /* left stripe: deep pink; right stripe: lighter pink */
-    --brand-green: #E48AA9;
-    --brand-green-dark: #D3005F;
-    --brand-cream: #ffffff;
-    --brand-pink: #E48AA9;
+    /* Pink theme palette */
     --brand-pink-dark: #D3005F;
+    --brand-pink: #E48AA9;
+    --brand-pink-light: #F8C8DC;
+    --brand-cream: #F8C8DC;
     --text-dark: #1b1b1b;
-    --muted: #6b6b6b;
-    --text-light: var(--muted);
+    --text-light: #6b6b6b;
     --white: #ffffff;
     --border-color: #f0e0e6;
-    --light-bg: #faf2f7;
-    --accent-color: var(--brand-green-dark);
+    --light-bg: #F8C8DC20;
     --error: #d32f2f;
     --success: #2e7d32;
 }
@@ -25,9 +21,6 @@
 
 html, body {
     height: 100%;
-}
-
-body {
     font-family: 'Ubuntu', 'Lato', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     color: var(--text-dark);
     background-color: var(--white);
@@ -40,9 +33,9 @@ body {
     padding: 0 20px;
 }
 
-/* Navbar Styles */
+/* Navbar */
 .navbar {
-    background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-cream) 100%);
+    background: linear-gradient(135deg, var(--brand-pink-dark) 0%, var(--brand-pink-light) 100%);
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     padding: 15px 0;
     position: sticky;
@@ -98,7 +91,6 @@ body {
     align-items: center;
 }
 
-/* Hamburger Button */
 .hamburger-btn {
     display: none;
     background: none;
@@ -136,6 +128,8 @@ body {
 
 .cart-link {
     position: relative;
+    color: var(--white);
+    text-decoration: none;
 }
 
 .badge {
@@ -263,34 +257,16 @@ body {
     }
 }
 
-.alert {
-    position: relative;
-    background-color: #E48AA9;
-    padding: 20px 50px 20px 20px;
-    border: 1px solid rgb(221, 221, 221);
-    border-radius: 8px;
-    margin: 10px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    display: flex;
-    align-items: center;
-    min-height: 60px;
+.alert-success-message {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    border: 1px solid #b1dfbb;
 }
 
-.alert-close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    background: none;
-    border: none;
-    font-size: 24px;
-    font-weight: bold;
-    color: #999999;
-    cursor: pointer;
-    line-height: 1;
-}
-
-.alert-close:hover {
-    color: #ff0000;
+.alert-error-message {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border: 1px solid #f5c6cb;
 }
 
 .alert::before {
@@ -305,20 +281,8 @@ body {
     background-size: contain;
 }
 
-.alert-success-message {
-    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-    color: #155724;
-    border: 1px solid #b1dfbb;
-}
-
 .alert-success-message::before {
     background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23155724" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>');
-}
-
-.alert-error-message {
-    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
-    color: #721c24;
-    border: 1px solid #f5c6cb;
 }
 
 .alert-error-message::before {
@@ -349,7 +313,7 @@ body {
     transform: translateY(-50%) scale(1.1);
 }
 
-/* Mobile Navigation Menu */
+/* Mobile Navigation */
 .mobile-nav {
     position: fixed;
     top: 0;
@@ -357,7 +321,7 @@ body {
     width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-cream) 100%);
+    background: linear-gradient(135deg, var(--brand-pink-dark) 0%, var(--brand-pink-light) 100%);
     z-index: 999;
     transition: right 0.4s cubic-bezier(.25,.46,.45,.94);
     display: flex;
@@ -422,7 +386,7 @@ body.menu-open {
 /* Buttons */
 .btn-primary {
     background: linear-gradient(135deg, var(--brand-pink-dark) 0%, var(--brand-pink) 100%);
-    color: var(--text-dark);
+    color: var(--white);
     border: none;
     padding: 12px 30px;
     border-radius: 8px;
@@ -435,13 +399,13 @@ body.menu-open {
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 177, 192, 0.4);
+    box-shadow: 0 5px 15px rgba(228, 138, 169, 0.4);
 }
 
 .btn-secondary {
     background-color: var(--white);
-    color: var(--brand-green-dark);
-    border: 2px solid var(--brand-green-dark);
+    color: var(--brand-pink-dark);
+    border: 2px solid var(--brand-pink-dark);
     padding: 10px 25px;
     border-radius: 8px;
     font-weight: 600;
@@ -452,23 +416,8 @@ body.menu-open {
 }
 
 .btn-secondary:hover {
-    background-color: var(--brand-green-dark);
+    background-color: var(--brand-pink-dark);
     color: var(--white);
-}
-
-.btn-small {
-    background: var(--brand-green-dark);
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.3s ease;
-}
-
-.btn-small:hover {
-    background: var(--brand-green);
 }
 
 .btn-danger {
@@ -486,43 +435,22 @@ body.menu-open {
     background-color: #b71c1c;
 }
 
-.btn-link {
-    background: none;
-    border: none;
-    color: var(--brand-green-dark);
-    text-decoration: none;
-    cursor: pointer;
-    padding: 5px 10px;
-    font-weight: 600;
-}
-
-.btn-link:hover {
-    text-decoration: underline;
-}
-
-.btn-update {
-    background: var(--accent-color);
+.btn-small {
+    background: var(--brand-pink-dark);
     color: white;
     border: none;
-    padding: 5px 15px;
-    border-radius: 4px;
+    padding: 8px 15px;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 14px;
+    transition: background 0.3s ease;
 }
 
-.btn-remove {
-    background: none;
-    border: none;
-    color: var(--error);
-    cursor: pointer;
-    font-size: 16px;
-    transition: color 0.3s ease;
+.btn-small:hover {
+    background: var(--brand-pink);
 }
 
-.btn-remove:hover {
-    color: #b71c1c;
-}
-
+/* Forms */
 .form-control {
     width: 100%;
     padding: 12px;
@@ -535,8 +463,8 @@ body.menu-open {
 
 .form-control:focus {
     outline: none;
-    border-color: var(--brand-green-dark);
-    box-shadow: 0 0 0 3px rgba(126, 208, 122, 0.08);
+    border-color: var(--brand-pink-dark);
+    box-shadow: 0 0 3px rgba(228, 138, 169, 0.08);
 }
 
 .form-group {
@@ -556,40 +484,7 @@ body.menu-open {
     margin-top: 5px;
 }
 
-.placeholder-image {
-    width: 100%;
-    height: 200px;
-    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 48px;
-    color: #999;
-}
-
-.placeholder-small {
-    width: 60px;
-    height: 60px;
-    background: var(--light-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    color: #999;
-    border-radius: 4px;
-}
-
-.placeholder-large {
-    width: 100%;
-    height: 400px;
-    background: var(--light-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 80px;
-    color: #ccc;
-}
-
+/* Status badges */
 .status-badge {
     padding: 6px 12px;
     border-radius: 20px;
@@ -597,49 +492,26 @@ body.menu-open {
     font-weight: 600;
 }
 
-.status-pending {
-    background-color: #fff3cd;
-    color: #856404;
-}
+.status-pending { background-color: #fff3cd; color: #856404; }
+.status-processing { background-color: #cfe2ff; color: #084298; }
+.status-shipped { background-color: #d1ecf1; color: #0c5460; }
+.status-delivered { background-color: #d4edda; color: #155724; }
+.status-cancelled { background-color: #f8d7da; color: #721c24; }
 
-.status-processing {
-    background-color: #cfe2ff;
-    color: #084298;
-}
-
-.status-shipped {
-    background-color: #d1ecf1;
-    color: #0c5460;
-}
-
-.status-delivered {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.status-cancelled {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
-/* Responsive Design */
+/* Responsive */
 @media (max-width: 768px) {
     .hamburger-btn {
         display: flex;
     }
-
     .navbar-menu {
         display: none;
     }
-
     .navbar .container {
         position: relative;
     }
-
     .navbar-right {
         gap: 15px;
     }
-
     .user-btn, .cart-link {
         min-width: 48px;
         min-height: 48px;
@@ -647,13 +519,11 @@ body.menu-open {
         align-items: center;
         justify-content: center;
     }
-
     .btn-primary, .btn-secondary {
         padding: 16px 24px;
         min-height: 52px;
         font-size: 16px;
     }
-
     .container {
         padding: 0 16px;
     }
@@ -663,7 +533,6 @@ body.menu-open {
     .logo img {
         height: 36px;
     }
-
     .navbar {
         padding: 12px 0;
     }

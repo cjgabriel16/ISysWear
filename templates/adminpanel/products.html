@@ -43,10 +43,10 @@
                 <th>Price</th>
                 <th>Size</th>
                 <th>Gender</th>
-                <th>Color</th>
+
                 <th>Stock</th>
-                <th>Assigned</th>
-                <th>Created</th>
+
+
                 <th>Actions</th>
             </tr>
         </thead>
@@ -58,20 +58,17 @@
                 <td>₱{{ product.price|floatformat:2 }}</td>
                 <td>{{ product.get_size_display }}</td>
                 <td>{{ product.get_gender_display }}</td>
-                <td>{{ product.color|default:"-" }}</td>
+
                 <td>
-                    {% if product.stock > 10 %}
-                    <span class="stock-badge stock-high">{{ product.stock }}</span>
-                    {% elif product.stock > 0 %}
-                    <span class="stock-badge stock-low">{{ product.stock }}</span>
-                    {% else %}
-                    <span class="stock-badge stock-out">Out of Stock</span>
-                    {% endif %}
+                    <form method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_stock">
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="number" name="new_stock" value="{{ product.stock }}" min="0" style="width: 60px; padding: 2px;" class="stock-input">
+                        <button type="submit" class="btn btn-sm btn-success stock-update-btn" style="margin-left: 4px;">Update</button>
+                    </form>
                 </td>
-                <td>
-                    <span class="assigned-badge">{{ product.assigned_count|default:0 }}</span>
-                </td>
-                <td>{{ product.created_at|date:"M d, Y" }}</td>
+
                 <td>
                     <a href="{% url 'adminpanel:product_detail' product.id %}" class="btn btn-sm btn-primary">View</a>
                     {% if selected_user %}
@@ -209,6 +206,14 @@
 }
 .toggle-form button {
     margin-left: 5px;
+}
+.stock-input {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+.stock-update-btn {
+    padding: 2px 8px !important;
+    font-size: 0.75rem !important;
 }
 .empty-state {
     text-align: center;

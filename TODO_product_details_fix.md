@@ -1,0 +1,1 @@
+- [x] Step 1: Minor JS cleanup - skipped (JS duplicate harmless, details already display fully from DB)

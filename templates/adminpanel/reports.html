@@ -12,10 +12,17 @@
 <div class="reports-grid">
     <div class="report-card">
         <h3>User Growth</h3>
-        <div class="chart-placeholder" id="user-chart">
-            <!-- Simple bar chart via CSS/JS -->
+        <div class="growth-chart" id="user-chart">
+            {% for growth in user_growth %}
+            <div class="bar" style="height: {{ growth.scaled_count }}px;" title="{{ growth.month }}: {{ growth.count }}">
+
+                <span class="bar-label">{{ growth.count }}</span>
+            </div>
+            {% empty %}
+            <div class="no-data">No growth data (add users!)</div>
+            {% endfor %}
         </div>
-        <p>Total users: <strong>{{ total_users }}</strong></p>
+        <p>Total users: <strong>{{ total_users }}</strong> | Last 6 months</p>
     </div>
     
     <div class="report-card">
@@ -93,16 +100,45 @@
     border-bottom: 2px solid #eee;
     padding-bottom: 15px;
 }
-.chart-placeholder {
+.growth-chart {
     height: 200px;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 10px 0;
     border-radius: 8px;
+    background: #f8f9fa;
+    overflow-x: auto;
+}
+.bar {
+    flex: 1;
+    min-width: 40px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    transition: height 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.bar:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: scale(1.05);
+}
+.bar-label {
+    position: absolute;
+    top: -25px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #333;
+}
+.no-data {
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #888;
-    margin-bottom: 15px;
-    font-size: 0.9rem;
+    font-style: italic;
 }
 .sales-stats {
     display: flex;

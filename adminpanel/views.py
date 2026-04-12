@@ -66,30 +66,53 @@ def reports(request):
     from products.models import Uniform
     from orders.models import Order
     from django.utils import timezone
-    from datetime import timedelta
+    from datetime import timedelta, date
+    from django.db.models.functions import TruncMonth, TruncYear
+    from django.db.models import Count
     
     total_users = User.objects.count()
     total_orders = Order.objects.count()
     total_revenue = Order.objects.aggregate(total=Sum('total_amount'))['total'] or 0
     avg_order_value = total_revenue / total_orders if total_orders > 0 else 0
     
-    # Top products by sold
+    # Top products by stock (placeholder for sales)
     top_products = Uniform.objects.order_by('-stock')[:5]
     
-    # Recent activity (simplified - orders as activity)
+    # Recent activity (orders)
     recent_activity = [{
         'user': order.user if hasattr(order, 'user') else User.objects.first(),
         'action': f'Order #{order.id} {"completed" if order.status == "delivered" else order.status}',
         'timestamp': order.order_date
     } for order in Order.objects.order_by('-order_date')[:10]]
     
+    # User growth: new users per month, last 6 months
+    end_date = timezone.now()
+    start_date = end_date - timedelta(days=180)
+    user_growth = (
+        User.objects
+        .filter(date_joined__gte=start_date)
+        .annotate(month=TruncMonth('date_joined'))
+        .values('month')
+        .annotate(count=Count('id'))
+        .order_by('month')
+    )
+    # Format for chart: list of dicts
+    growth_data = []
+    for item in user_growth:
+        growth_data.append({
+            'month': item['month'].strftime('%Y-%m'),
+            'count': item['count'],
+            'scaled_count': item['count'] * 5
+        })
+    
     context = {
         'total_users': total_users,
         'total_orders': total_orders,
         'total_revenue': total_revenue,
         'avg_order_value': avg_order_value,
-        'top_products': top_products,
+    'top_products': top_products,
         'recent_activity': recent_activity,
+        'user_growth': growth_data,  # for chart
     }
     return render(request, 'adminpanel/reports.html', context)
 
@@ -124,6 +147,22 @@ def users_list(request):
                 messages.success(request, f'Successfully deleted {deleted_count} unused user(s).')
             else:
                 messages.warning(request, 'Cleanup cancelled.')
+            return redirect('adminpanel:users_list')
+        elif action == 'delete_user':
+            user_id = _safe_int(request.POST.get('user_id'))
+            try:
+                user = User.objects.get(id=user_id)
+                if user == request.user:
+                    messages.error(request, "Cannot delete own account.")
+                elif user.is_superuser and not (request.user.is_superuser and user != request.user):
+                    messages.error(request, "Cannot delete superuser account.")
+                else:
+                    deleted_label = "Superuser" if user.is_superuser else "User"
+                    user.delete()
+                    messages.success(request, f'{deleted_label} {user.username} (ID {user_id}) deleted successfully.')
+
+            except User.DoesNotExist:
+                messages.error(request, "User not found.")
             return redirect('adminpanel:users_list')
 
     return render(request, "adminpanel/users.html", {

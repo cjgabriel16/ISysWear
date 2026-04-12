@@ -9,21 +9,41 @@ body {
     font-family: 'Ubuntu', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 }
 
+:root {
+    --primary-pink: #ff4081;
+    --pink-light: #ff77a4;
+    --pink-dark: #e91e63;
+    --brand-green-dark: #ff4081;
+    --brand-green: #ff77a4;
+    --brand-pink-dark: #e91e63;
+    --brand-pink: #ff4081;
+    --brand-cream: #fff8fa;
+    --white: white;
+    --text-dark: #1a1a1a;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
 .auth-page-container {
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
     overflow: hidden;
 }
 
 .auth-wrapper {
     display: flex;
     width: 100%;
-    height: 100%;
+    height: 100vh;
 }
 
 .logo-section {
     flex: 0 0 35%;
-    background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 100%);
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--pink-light) 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -62,11 +82,11 @@ body {
 }
 
 .logo-img {
-    width: 140px;
-    height: 140px;
-    margin-bottom: 30px;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: contain;
     border: 5px solid white;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
@@ -98,7 +118,7 @@ body {
 
 .form-wrapper {
     flex: 1;
-    padding: 60px 50px;
+    padding: 60px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
