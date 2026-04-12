@@ -1,44 +1,13 @@
-{% extends 'adminpanel/base.html' %}
 {% load static %}
 
-{% block title %}Admin Login - iSysWear{% endblock %}
-
-{% block content %}
-<div class="admin-login-container">
-    <div class="admin-login-wrapper">
-        <div class="admin-logo-section">
-            <img src="{% static 'images/logo.jpg' %}" alt="iSysWear Admin" class="admin-logo">
-            <h1>Admin Panel</h1>
-            <p>Sign in with your admin credentials</p>
-        </div>
-        <div class="admin-form-section">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-            <form method="POST">
-                {% csrf_token %}
-                <div class="form-group">
-                    <label for="id_username">Admin Username</label>
-                    <input type="text" name="username" id="id_username" required placeholder="Enter admin username">
-                </div>
-                <div class="form-group">
-                    <label for="id_password">Password</label>
-                    <input type="password" name="password" id="id_password" required placeholder="Enter password">
-                </div>
-                <button type="submit" class="btn-admin-login">Login to Admin Panel</button>
-            </form>
-            <div class="admin-login-footer">
-                <a href="{% url 'home' %}">← Back to User Login</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - iSysWear</title>
+    <link rel="stylesheet" href="{% static 'css/adminpanel.css' %}">
+    <style>
 .admin-login-container {
     min-height: 100vh;
     display: flex;
@@ -157,5 +126,41 @@
         padding: 40px 20px;
     }
 }
-</style>
-{% endblock %}
+    </style>
+</head>
+<body>
+<div class="admin-login-container">
+    <div class="admin-login-wrapper">
+        <div class="admin-logo-section">
+            <img src="{% static 'images/logo.jpg' %}" alt="iSysWear Admin" class="admin-logo">
+            <h1>Admin Panel</h1>
+            <p>Sign in with your admin credentials</p>
+        </div>
+        <div class="admin-form-section">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_username">Admin Username</label>
+                    <input type="text" name="username" id="id_username" required placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label for="id_password">Password</label>
+                    <input type="password" name="password" id="id_password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn-admin-login">Login to Admin Panel</button>
+            </form>
+            <div class="admin-login-footer">
+                <a href="{% url 'home' %}">← Back to User Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
