@@ -142,6 +142,10 @@ STATICFILES_DIRS = [
 # For production: where collectstatic will collect files
 STATIC_ROOT = os.path.join(BASE_DIR, '.static_prod')
 
+# Media files
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/panel/login/'

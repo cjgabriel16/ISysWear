@@ -1,6 +1,8 @@
 {% extends 'adminpanel/base.html' %}
 
+
 {% block title %}Products Management{% endblock %}
+
 
 {% block content %}
 <div class="page-header">
@@ -8,80 +10,66 @@
     <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-secondary">&larr; Back to Dashboard</a>
 </div>
 
+
 {% if products %}
-<!-- User Filter -->
-<div class="filter-section">
-    <form method="get" class="filter-form">
-        <label for="user_filter">Filter by Student:</label>
-        <select name="user_id" id="user_filter" onchange="this.form.submit()">
-            <option value="">-- All Products --</option>
-            {% for user in users %}
-            <option value="{{ user.id }}" {% if selected_user == user.id|stringformat:"s" %}selected{% endif %}>
-                {{ user.username }} {% if selected_user_obj == user %}({{ user.profile.full_name|default:"No name" }}){% endif %}
-            </option>
-            {% endfor %}
-        </select>
-    </form>
-    {% if selected_user_obj %}
-    <div class="filter-info">
-        Showing products assigned to <strong>{{ selected_user_obj.username }}</strong> ({{ products|length }})
-    </div>
-    {% endif %}
-    {% if not m2m_ready %}
-    <div class="alert alert-warning">
-        <strong>M2M Ready:</strong> Run `python manage.py makemigrations users && python manage.py migrate` to enable assign/filter features.
-    </div>
-    {% endif %}
+{% if not m2m_ready %}
+<div class="alert alert-info">
+    <strong>Stock Editor:</strong> Click size stock numbers to edit.
 </div>
+{% endif %}
+
 
 <div class="table-responsive">
     <table class="data-table">
         <thead>
             <tr>
-                <th>ID</th>
                 <th>Name</th>
                 <th>Price</th>
-                <th>Size</th>
+                <th>Sizes & Stock</th>
                 <th>Gender</th>
-
-                <th>Stock</th>
-
-
+                <th>Total Stock</th>
+                <th>Assigned</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             {% for product in products %}
             <tr>
-                <td>{{ product.id }}</td>
                 <td>{{ product.name }}</td>
                 <td>₱{{ product.price|floatformat:2 }}</td>
-                <td>{{ product.get_size_display }}</td>
-                <td>{{ product.get_gender_display }}</td>
-
                 <td>
-                    <form method="post" style="display: inline;">
-                        {% csrf_token %}
-                        <input type="hidden" name="action" value="update_stock">
-                        <input type="hidden" name="product_id" value="{{ product.id }}">
-                        <input type="number" name="new_stock" value="{{ product.stock }}" min="0" style="width: 60px; padding: 2px;" class="stock-input">
-                        <button type="submit" class="btn btn-sm btn-success stock-update-btn" style="margin-left: 4px;">Update</button>
-                    </form>
+                    {% for s in product.sizes.all %}
+                    <div style="display:inline-block; margin:2px;">
+                        <span style="font-size:0.75rem; font-weight:600; color:#343a40;">{{ s.size }}:</span>
+                        <input
+                            type="number"
+                            value="{{ s.stock }}"
+                            min="0"
+                            data-size-id="{{ s.id }}"
+                            class="size-stock-input"
+                            style="width:50px; padding:2px 4px; border:1px solid #ced4da; border-radius:4px; font-size:0.75rem; text-align:center;"
+                            onchange="updateSizeStock(this)"
+                        >
+                    </div>
+                    {% empty %}
+                        <span>—</span>
+                    {% endfor %}
                 </td>
-
+                <td>{{ product.get_gender_display }}</td>
+                <td>
+                    {% if product.stock > 10 %}
+                    <span class="stock-badge stock-high">{{ product.stock }}</span>
+                    {% elif product.stock > 0 %}
+                    <span class="stock-badge stock-low">{{ product.stock }}</span>
+                    {% else %}
+                    <span class="stock-badge stock-out">Out of Stock</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="assigned-badge">{{ product.assigned_count|default:0 }}</span>
+                </td>
                 <td>
                     <a href="{% url 'adminpanel:product_detail' product.id %}" class="btn btn-sm btn-primary">View</a>
-                    {% if selected_user %}
-                    <form method="post" style="display: inline;" class="toggle-form">
-                        {% csrf_token %}
-                        <input type="hidden" name="action" value="toggle_assign">
-                        <input type="hidden" name="product_id" value="{{ product.id }}">
-                        <input type="hidden" name="target_user_id" value="{{ selected_user }}">
-                        <button type="submit" class="btn btn-sm btn-{% if product in selected_user_obj.profile.assigned_products.all %}danger{% else %}success{% endif %}">
-                            {% if product in selected_user_obj.profile.assigned_products.all %}Remove{% else %}Assign{% endif %}
-                        </button>
-                    </form>
-                    {% endif %}
                 </td>
             </tr>
             {% endfor %}
@@ -89,11 +77,13 @@
     </table>
 </div>
 
+
 {% else %}
 <div class="empty-state">
     <p>No products found.</p>
 </div>
 {% endif %}
+
 
 <style>
 .page-header {
@@ -113,29 +103,12 @@
     font-size: 0.9rem;
     display: inline-block;
 }
-.btn-secondary {
-    background-color: #6c757d;
-    color: white;
-}
-.btn-primary {
-    background-color: #007bff;
-    color: white;
-}
-.btn-success {
-    background-color: #28a745;
-    color: white;
-}
-.btn-danger {
-    background-color: #dc3545;
-    color: white;
-}
-.btn-sm {
-    padding: 4px 8px;
-    font-size: 0.8rem;
-}
-.table-responsive {
-    overflow-x: auto;
-}
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-primary { background-color: #007bff; color: white; }
+.btn-success { background-color: #28a745; color: white; }
+.btn-danger { background-color: #dc3545; color: white; }
+.btn-sm { padding: 4px 8px; font-size: 0.8rem; }
+.table-responsive { overflow-x: auto; }
 .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -152,27 +125,11 @@
     color: white;
     font-weight: 600;
 }
-.data-table tr:hover {
-    background-color: #f8f9fa;
-}
-.stock-badge {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-.stock-high {
-    background-color: #28a745;
-    color: white;
-}
-.stock-low {
-    background-color: #ffc107;
-    color: #000;
-}
-.stock-out {
-    background-color: #dc3545;
-    color: white;
-}
+.data-table tr:hover { background-color: #f8f9fa; }
+.stock-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 500; }
+.stock-high { background-color: #28a745; color: white; }
+.stock-low { background-color: #ffc107; color: #000; }
+.stock-out { background-color: #dc3545; color: white; }
 .assigned-badge {
     background-color: #17a2b8;
     color: white;
@@ -187,16 +144,8 @@
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
-.filter-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.filter-form select {
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
+.filter-form { display: flex; align-items: center; gap: 10px; }
+.filter-form select { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
 .filter-info {
     margin-left: 20px;
     padding: 8px 12px;
@@ -204,33 +153,56 @@
     border-radius: 4px;
     font-weight: 500;
 }
-.toggle-form button {
-    margin-left: 5px;
-}
-.stock-input {
-    border: 1px solid #ddd;
-    border-radius: 3px;
-}
-.stock-update-btn {
-    padding: 2px 8px !important;
-    font-size: 0.75rem !important;
-}
+.toggle-form button { margin-left: 5px; }
 .empty-state {
     text-align: center;
     padding: 40px;
     background: #f8f9fa;
     border-radius: 8px;
 }
+.size-stock-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
 @media (max-width: 768px) {
-    .filter-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .filter-info {
-        margin-left: 0;
-        margin-top: 10px;
-    }
+    .filter-form { flex-direction: column; align-items: stretch; }
+    .filter-info { margin-left: 0; margin-top: 10px; }
 }
 </style>
-{% endblock %}
 
+
+<script>
+function updateSizeStock(input) {
+    const sizeId = input.dataset.sizeId;
+    const newStock = input.value;
+    const csrfToken = document.cookie.split('; ')
+        .find(row => row.startsWith('csrftoken='))
+        ?.split('=')[1];
+
+
+    fetch(`/panel/products/update-size-stock/${sizeId}/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken,
+        },
+        body: JSON.stringify({ stock: newStock }),
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            input.style.borderColor = '#28a745';
+            setTimeout(() => input.style.borderColor = '#ced4da', 1500);
+        } else {
+            input.style.borderColor = '#dc3545';
+        }
+    })
+    .catch(() => {
+        input.style.borderColor = '#dc3545';
+    });
+}
+</script>
+
+
+{% endblock %}

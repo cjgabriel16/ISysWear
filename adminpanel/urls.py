@@ -1,8 +1,11 @@
 from django.urls import path
 
+
 from . import views
 
+
 app_name = 'adminpanel'
+
 
 urlpatterns = [
     path('login/', views.admin_login_view, name='admin_login'),
@@ -17,4 +20,5 @@ urlpatterns = [
     path('users/<int:user_id>/', views.user_detail, name='user_detail'),
     path('products/', views.products_list, name='products_list'),
     path('products/<int:product_id>/', views.product_detail, name='product_detail'),
+    path('products/update-size-stock/<int:size_id>/', views.update_size_stock, name='update_size_stock'),
 ]
